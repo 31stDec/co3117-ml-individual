@@ -163,6 +163,17 @@ One block per model family (assignment Section 9.1). Copy the block below.
 - Exam capsule: Fisher criterion maximizes between-class to within-class scatter ratio. Maximum LDA components is min(D, C - 1). For two classes, w* = S_W^{-1}(mu_2 - mu_1). When N < D, S_W is singular; regularize with shrinkage. Fit projection strictly on training rows to avoid target leakage.
 - Status: Scan `4c5fa6a` committed; review, experiments and weekly documentation prepared on 2026-11-24. Checkpoint submission tracked in PROGRESS.md.
 
+### Bagging & AdaBoost Ensembles, Chapter 14 (PRML), depth B/C -- 2026-11-30
+
+- Objective / representation: Bagging aggregates parallel deep trees trained on bootstrap resamples to reduce variance. AdaBoost (multi-class SAMME) trains shallow trees sequentially, reweighting misclassified samples exponentially to reduce bias.
+- Implementation / reference: scikit-learn 1.9.1 `BaggingClassifier`, `RandomForestClassifier`, and `AdaBoostClassifier` (SAMME). Verified against HCMUT ensemble slides and Bishop PRML Ch. 14.
+- Preprocessing / protocol: Raw 561 HAR features (tree splits are scale-invariant); 5,270 fit windows / 15 subjects, 2,082 validation windows / 6 disjoint subjects; official test files not read.
+- Controlled experiment: Single trees (depth 1, 3, full), Bagging (full trees, M={5,15,30}, OOB enabled), Random Forest (M=50), and AdaBoost (depth 1 and 3, M={10,25,50,100} via `staged_predict`).
+- Results: Single full tree reaches val Macro-F1 0.873822; Bagging (M=30) improves this to 0.929507 (OOB acc 0.965844); Random Forest (M=50) reaches 0.920407. Depth-1 AdaBoost underfits at 0.517125, while depth-3 AdaBoost (M=100) lifts a 0.721875 single tree to 0.934429 (val acc 0.940442).
+- Diagnostics / limitations: Metrics, predictions, and sensitivity plot saved in `results/w14_ensemble/`. Row-level OOB overestimates subject-level generalization due to correlated windows; reused validation holdout and single seed (42) limit ranking claims.
+- Exam capsule: Bagging averages high-variance learners in parallel (~36.8% OOB per tree). AdaBoost weights learners by alpha_t = 0.5 * ln((1-e_t)/e_t) and upweights errors sequentially, making it more sensitive to label noise than Bagging.
+- Status: Scan `e7792dc` committed; review, experiments, and weekly documentation prepared on 2026-12-01. Checkpoint submission tracked in PROGRESS.md.
+
 ## Dated correction -- 2026-10-14
 
 The earlier metric included unused label 0. Current tables use HAR labels 1--6. Original recorded values and reproducibility limitations are preserved in `results/PART1_METRIC_AUDIT.md` and Git history. GaussianNB now uses `var_smoothing * X.var(axis=0).max()` over all fit rows. Its subject-held-out validation Macro-F1 is 0.722378, accuracy 0.736311; predictions agree 100% with the installed sklearn reference. The largest directed error is STANDING to SITTING (264 cases). Mean maximum posterior is 0.9971 while accuracy is 0.7363; log loss is 7.1509, showing that normalized posteriors are not necessarily calibrated. No final-test benchmark for GNB was added.
