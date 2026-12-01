@@ -15,10 +15,12 @@ commit hashes (at least 7 characters). `python tools/check.py` verifies every ro
 | W11 | Kernel SVM, cross-model comparison | [post](docs/weekly/w11-kernel-svm.md) | [drill](exercises/w11-first-attempt.pdf), [corrections](exercises/w11-corrections.md) | b01f02d | d0a8c71 | w11 | DONE |
 | W12 | PCA, curse of dimensionality | [post](docs/weekly/w12-pca.md) | [drill](exercises/w12-first-attempt.pdf), [corrections](exercises/w12-corrections.md) | 94f024a | 5b70e8c | w12 | DONE |
 | W13 | LDA, feature engineering | [post](docs/weekly/w13-lda.md) | [drill](exercises/w13-first-attempt.pdf), [corrections](exercises/w13-corrections.md) | 4c5fa6a | dae6451 | w13 | DONE |
-| W14 | Bagging, boosting, AdaBoost |  |  |  |  | w14 |  |
+| W14 | Bagging, boosting, AdaBoost | [post](docs/weekly/w14-ensemble.md) | [drill](exercises/w14-first-attempt.pdf), [corrections](exercises/w14-corrections.md) | e7792dc | 382498a | w14 | DONE |
 | W15 | Generative vs discriminative, Logistic/MaxEnt, CRF, synthesis |  |  |  |  | w15, part2-final |  |
 
 Status values: PRE-RELEASE (W01-W04), ACTIVE (current week), DONE (tag pushed), MIDTERM (W08).
+
+W14 update (2026-12-01): Scan `e7792dc` is committed. Bagging and AdaBoost HAR experiments, corrections, weekly post, and assistance record are committed at `382498a`. Tag `w14` has been created and pushed. Local checkpoint validation passed 90/90 checks. A4 updates remain deferred.
 
 W13 update (2026-11-24): Scan `4c5fa6a` is committed. LDA experiments, results, corrections, weekly post, and assistance record are committed at `dae6451`. Tag `w13` has been created. Local checkpoint validation passed 81/81 checks. A4 updates remain deferred.
 
