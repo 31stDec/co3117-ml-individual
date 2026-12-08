@@ -16,9 +16,11 @@ commit hashes (at least 7 characters). `python tools/check.py` verifies every ro
 | W12 | PCA, curse of dimensionality | [post](docs/weekly/w12-pca.md) | [drill](exercises/w12-first-attempt.pdf), [corrections](exercises/w12-corrections.md) | 94f024a | 5b70e8c | w12 | DONE |
 | W13 | LDA, feature engineering | [post](docs/weekly/w13-lda.md) | [drill](exercises/w13-first-attempt.pdf), [corrections](exercises/w13-corrections.md) | 4c5fa6a | dae6451 | w13 | DONE |
 | W14 | Bagging, boosting, AdaBoost | [post](docs/weekly/w14-ensemble.md) | [drill](exercises/w14-first-attempt.pdf), [corrections](exercises/w14-corrections.md) | e7792dc | 382498a | w14 | DONE |
-| W15 | Generative vs discriminative, Logistic/MaxEnt, CRF, synthesis |  |  |  |  | w15, part2-final |  |
+| W15 | Generative vs discriminative, Logistic/MaxEnt, CRF, synthesis | [post](docs/weekly/w15-logistic-crf.md) | [drill](exercises/w15-first-attempt.pdf), [corrections](exercises/w15-corrections.md) | 79d45cb | b63e756 | w15, part2-final | DONE |
 
 Status values: PRE-RELEASE (W01-W04), ACTIVE (current week), DONE (tag pushed), MIDTERM (W08).
+
+W15 update (2026-12-08): Scan `79d45cb` is committed. From-scratch Softmax Regression, HAR generative-vs-discriminative experiments, corrections, weekly post, and assistance record are committed at `b63e756`. Tag `w15` has been created and pushed; local checkpoint validation passed 98/98 checks. Part II final package (`part2-final`) will follow before the final exam.
 
 W14 update (2026-12-01): Scan `e7792dc` is committed. Bagging and AdaBoost HAR experiments, corrections, weekly post, and assistance record are committed at `382498a`. Tag `w14` has been created and pushed. Local checkpoint validation passed 90/90 checks. A4 updates remain deferred.
 
