@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-08",
+  "test_loaded": false,
+  "split_seed": 42,
+  "fit_subjects": [
+    5,
+    6,
+    7,
+    11,
+    14,
+    16,
+    17,
+    19,
+    21,
+    22,
+    23,
+    26,
+    28,
+    29,
+    30
+  ],
+  "validation_subjects": [
+    1,
+    3,
+    8,
+    15,
+    25,
+    27
+  ],
+  "fit_rows": 5270,
+  "validation_rows": 2082,
+  "input_sha256": {
+    "X_train.txt": "9c1246099c8d5463779eec5a3845cc3898df9d8c715441ab2a1232d4421fc42f",
+    "y_train.txt": "415b3357e2e2d5e70a45c781947c6bdd80e0410a579d862eedcd6bbce3c694ef",
+    "subject_train.txt": "66e1e2fbe9b396fa5155f531dc3348c803f503be663e2318772d49947db9153a"
+  },
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.5.1",
+    "sklearn": "1.9.1"
+  },
+  "source_sha256": {
+    "own_logistic": "6bc600b35e226a99d5ba132d8acbb8b2b614a0728be6166f834efd139c4c659b",
+    "experiment": "169e9010329d106dc468826ef15e2f0dc1b7eb3d2d92d6873b94e65e648cb636"
+  },
+  "reg_grid": [
+    0.0,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "limitations": [
+    "Reused validation holdout; no unbiased final estimate",
+    "Single-run timings and fixed batch GD hyperparameters (lr=0.1, max_iter=500)",
+    "Overlapping windows are correlated",
+    "Historical official-test exposure remains as previously documented"
+  ],
+  "runs": [
+    {
+      "model": "own_softmax_reg_0.0",
+      "family": "discriminative_own",
+      "reg": 0.0,
+      "validation_macro_f1": 0.9456509064813382,
+      "validation_accuracy": 0.9510086455331412,
+      "validation_log_loss": 0.1279012936786876,
+      "fit_seconds": 0.9373412000059034,
+      "pred_seconds": 0.0010885000010603108
+    },
+    {
+      "model": "own_softmax_reg_0.0001",
+      "family": "discriminative_own",
+      "reg": 0.0001,
+      "validation_macro_f1": 0.9456509064813382,
+      "validation_accuracy": 0.9510086455331412,
+      "validation_log_loss": 0.1279736952559623,
+      "fit_seconds": 1.1156865000011749,
+      "pred_seconds": 0.0009429999990970828
+    },
+    {
+      "model": "own_softmax_reg_0.001",
+      "family": "discriminative_own",
+      "reg": 0.001,
+      "validation_macro_f1": 0.9462552084215171,
+      "validation_accuracy": 0.9514889529298751,
+      "validation_log_loss": 0.12867116735276954,
+      "fit_seconds": 0.9507040000025881,
+      "pred_seconds": 0.0009408999976585619
+    },
+    {
+      "model": "own_softmax_reg_0.01",
+      "family": "discriminative_own",
+      "reg": 0.01,
+      "validation_macro_f1": 0.9446302695305985,
+      "validation_accuracy": 0.9505283381364072,
+      "validation_log_loss": 0.1386289715144821,
+      "fit_seconds": 0.8159478999950807,
+      "pred_seconds": 0.000855099999171216
+    },
+    {
+      "model": "own_softmax_reg_0.1",
+      "family": "discriminative_own",
+      "reg": 0.1,
+      "validation_macro_f1": 0.9288861101720277,
+      "validation_accuracy": 0.9356388088376562,
+      "validation_log_loss": 0.22429229937104672,
+      "fit_seconds": 0.9545360999982222,
+      "pred_seconds": 0.0012090999953215942
+    },
+    {
+      "model": "sklearn_logistic_C1",
+      "family": "discriminative_ref",
+      "reg": "C=1.0",
+      "validation_macro_f1": 0.9543464706973879,
+      "validation_accuracy": 0.9577329490874159,
+      "validation_log_loss": 0.11612084191236088,
+      "fit_seconds": 3.7493071999997483,
+      "pred_seconds": 0.005371899998863228
+    },
+    {
+      "model": "generative_gnb",
+      "family": "generative_ref",
+      "reg": "none",
+      "validation_macro_f1": 0.7223775271665082,
+      "validation_accuracy": 0.7363112391930836,
+      "validation_log_loss": 7.152668983209899,
+      "fit_seconds": 0.03431090000231052,
+      "pred_seconds": 0.09926909999921918
+    },
+    {
+      "model": "generative_lda_svd",
+      "family": "generative_ref",
+      "reg": "none",
+      "validation_macro_f1": 0.964329089690629,
+      "validation_accuracy": 0.9678194044188281,
+      "validation_log_loss": 0.49297132893444945,
+      "fit_seconds": 1.1027087999973446,
+      "pred_seconds": 0.0068685000005643815
+    }
+  ]
+}

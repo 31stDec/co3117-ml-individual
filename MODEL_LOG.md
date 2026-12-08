@@ -174,6 +174,23 @@ One block per model family (assignment Section 9.1). Copy the block below.
 - Exam capsule: Bagging averages high-variance learners in parallel (~36.8% OOB per tree). AdaBoost weights learners by alpha_t = 0.5 * ln((1-e_t)/e_t) and upweights errors sequentially, making it more sensitive to label noise than Bagging.
 - Status: Scan `e7792dc` committed; review, experiments, and weekly documentation prepared on 2026-12-01. Checkpoint submission tracked in PROGRESS.md.
 
+### Multinomial Logistic (Softmax) Regression, Chapter 4 (PRML), depth A -- 2026-12-08
+
+- Objective / representation: Discriminative linear model maximizing conditional log-likelihood $P(y=k \mid x) = \operatorname{softmax}(W^T x + b)_k$ with L2 penalty $\frac{\lambda}{2}\|W\|_F^2$ (dual to Maximum Entropy under feature expectation constraints).
+- Implementation / reference: From-scratch NumPy implementation in `src/from_scratch/logistic.py` (`softmax`, `softmax_loss_grad`, `SoftmaxRegression`), verified against finite-difference gradients (`tests/contract/test_logistic.py`, 4/4 pass) and scikit-learn 1.9.1 `LogisticRegression`.
+- Preprocessing / protocol: Fit-only `StandardScaler` on 5,270 HAR fit windows / 15 subjects, evaluated on 2,082 validation windows / 6 disjoint subjects; official test files not read.
+- Controlled experiment: Swept L2 `reg` in `{0.0, 1e-4, 1e-3, 1e-2, 1e-1}` (batch GD, `lr=0.1`, `max_iter=500`) and compared against `sklearn.linear_model.LogisticRegression(C=1.0)`, `GaussianNB`, and `LDA (SVD)`.
+- Results: Best own Softmax (`reg=0.001`) achieves val Macro-F1 0.946255, accuracy 0.951489, log-loss 0.128671 (0.95s fit). sklearn LR reaches F1 0.954346, log-loss 0.116121. Generative LDA reaches higher F1 (0.964329) but 4x worse log-loss (0.492971); GaussianNB scores F1 0.722378, log-loss 7.152669.
+- Diagnostics / limitations: Metrics, predictions, and comparison plot archived in `results/w15_logistic/`. Reused validation holdout, fixed GD schedule, and correlated windows limit final generalization claims.
+- Exam capsule: Subtract $\max_j z_j$ before `exp` for numerical stability. Cross-entropy gradient w.r.t. logits is $p - e_y$. Discriminative training yields better-calibrated posteriors than generative models when input features are correlated.
+- Status: Scan `79d45cb` committed; from-scratch code, HAR experiments, corrections, and weekly post prepared on 2026-12-08. Checkpoint submission tracked in PROGRESS.md.
+
+### Linear-Chain CRF (Suitability Study), Chapter 8 / Sequence Synthesis, depth C -- 2026-12-08
+
+- Objective / representation: Discriminative sequence model directly normalizing $P(y_{1:T} \mid x_{1:T}) = \frac{1}{Z(x)} \exp(\sum_t \psi_t(y_{t-1}, y_t, x_{1:T}))$ via global partition function $Z(x)$.
+- Assumptions / suitability vs. HMM: Relaxes HMM's conditional independence of observations given states, allowing arbitrary overlapping or window-level features (such as HAR's 561 correlated inertial features) without double-counting evidence, while avoiding local-normalization label bias. Trade-off: requires iterative discriminative training (forward-backward per gradient step) rather than closed-form generative counting.
+- Exam capsule: HMM is to Naive Bayes as linear-chain CRF is to Logistic Regression; CRF models $P(y \mid x)$ globally to support rich correlated sequence features.
+
 ## Dated correction -- 2026-10-14
 
 The earlier metric included unused label 0. Current tables use HAR labels 1--6. Original recorded values and reproducibility limitations are preserved in `results/PART1_METRIC_AUDIT.md` and Git history. GaussianNB now uses `var_smoothing * X.var(axis=0).max()` over all fit rows. Its subject-held-out validation Macro-F1 is 0.722378, accuracy 0.736311; predictions agree 100% with the installed sklearn reference. The largest directed error is STANDING to SITTING (264 cases). Mean maximum posterior is 0.9971 while accuracy is 0.7363; log loss is 7.1509, showing that normalized posteriors are not necessarily calibrated. No final-test benchmark for GNB was added.
