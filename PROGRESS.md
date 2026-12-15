@@ -20,7 +20,8 @@ commit hashes (at least 7 characters). `python tools/check.py` verifies every ro
 
 Status values: PRE-RELEASE (W01-W04), ACTIVE (current week), DONE (tag pushed), MIDTERM (W08).
 
-W15 update (2026-12-08): Scan `79d45cb` is committed. From-scratch Softmax Regression, HAR generative-vs-discriminative experiments, corrections, weekly post, and assistance record are committed at `b63e756`. Tag `w15` has been created and pushed; local checkpoint validation passed 98/98 checks. Part II final package (`part2-final`) will follow before the final exam.
+W15 update (2026-12-08): Scan `79d45cb` is committed. From-scratch Softmax Regression, HAR generative-vs-discriminative experiments, corrections, weekly post, and assistance record are committed at `b63e756`. Tag `w15` has been created and pushed; local checkpoint validation passed 98/98 checks.
+Part II final update (2026-12-15): Compiled `report/part2_final_report.pdf`, moved the 90-minute mock final scan (`498cce1`) to `exam/mock-final-first-attempt.pdf`, added `exam/mock-final-corrections.md`, and completed `SUBMISSION_PART2.md`. `exam/a4-notes-part2-final.pdf` is omitted by student decision; all other checks (108/109) pass. Tag `part2-final` created and pushed.
 
 W14 update (2026-12-01): Scan `e7792dc` is committed. Bagging and AdaBoost HAR experiments, corrections, weekly post, and assistance record are committed at `382498a`. Tag `w14` has been created and pushed. Local checkpoint validation passed 90/90 checks. A4 updates remain deferred.
 
