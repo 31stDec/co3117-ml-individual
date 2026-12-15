@@ -4,11 +4,11 @@
 - Deadline: 2026-12-15 23:59 (exactly 2 calendar days before the 2026-12-17 official final exam)
 - Commit (full hash): `7449d604380f214f3cf01f1622778fef1a31e976` (deliverables commit; tagged at this submission commit)
 - Report: `report/part2_final_report.pdf`
-- Two-A4 exam sheet: omitted (`exam/a4-notes-part2-final.pdf` not included by student decision)
+- Two-A4 exam sheet: `exam/a4-notes-part2-final.pdf` (handwritten 2-page A4 sheet used during the mock final covering Ch. 6--8: BN, HMM, SVM, PCA, LDA)
 - Reproduce: Python 3.13.13, NumPy 2.5.1, scikit-learn 1.9.1 (`requirements-part1-lock.txt` / `requirements.txt`); split seed 42; run `python -m experiments.part2_post_midterm.w09_hmm` through `w15_logistic` and `python tools/check.py --checkpoint part2-final`.
 - Mock final: `exam/mock-final-first-attempt.pdf` (archived at `498cce1`, moved from `mockfinal1.pdf` unchanged), `exam/mock-final-corrections.md`; midterm reflection: `exam/midterm-reflection.md`
 - Cumulative comparison: `results/metrics.csv`, `results/validation_metrics.csv`, `results/w09_hmm/`..`results/w15_logistic/`, and Master Comparison Table (Table 6.1) in `report/part2_final_report.pdf`
-- Known limitations and errata: Historical W05 official-test exposure and the 14 Oct Macro-F1 label-index fix are documented in `results/PART1_METRIC_AUDIT.md` and `MODEL_LOG.md`. All W09--W15 experiments reuse the six-subject validation split without reading official test files; row-wise OOB scores in W14 are optimistic across correlated windows of the same subject. `exam/a4-notes-part2-final.pdf` is intentionally omitted from this tag.
+- Known limitations and errata: Historical W05 official-test exposure and the 14 Oct Macro-F1 label-index fix are documented in `results/PART1_METRIC_AUDIT.md` and `MODEL_LOG.md`. All W09--W15 experiments reuse the six-subject validation split without reading official test files; row-wise OOB scores in W14 are optimistic across correlated windows of the same subject. `exam/a4-notes-part2-final.pdf` is the handwritten two-page sheet used during the mock final (Ch. 6--8); Ensembles/Logistic/CRF summaries are revised separately before the 17 Dec exam.
 
 ---
 
@@ -36,7 +36,7 @@
 ### Written-Exam Portfolio
 - [x] Weekly handwritten first-attempt drills (W09–W15)
 - [x] Corrections with citations (`exercises/w09-corrections.md`..`w15-corrections.md`)
-- [ ] `a4-notes-part2-final.pdf` — Living two-A4 exam sheet (omitted by student decision)
+- [x] `a4-notes-part2-final.pdf` — Living two-A4 exam sheet (handwritten mock-final version covering Ch. 6--8)
 - [x] 90-minute mock final (`exam/mock-final-first-attempt.pdf` + `exam/mock-final-corrections.md`)
 - [x] Midterm error/reflection note (`exam/midterm-reflection.md`)
 
